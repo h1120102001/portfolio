@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>木漏れ日珈琲 | 街のちいさな珈琲店（制作サンプル）</title>
+<meta name="description" content="自家焙煎の珈琲と季節のお菓子が楽しめる、街のちいさな珈琲店。※架空の店舗による制作サンプルです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brown:#3b2416; --brown2:#6b3e22; --caramel:#c98b52; --cream:#f6f0e6; --paper:#fffaf2; --text:#3b2a1e; --accent:#a0703f;
+  --serif:"Noto Serif JP","Noto Serif CJK JP",serif; --sans:"Noto Sans JP","Noto Sans CJK JP",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--text);background:var(--cream);line-height:1.9}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+
+/* ヘッダー */
+.header{position:fixed;top:0;left:0;width:100%;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:22px 64px;color:#fff8ee;transition:background .3s,padding .3s}
+.header.scrolled{background:rgba(59,36,22,.95);padding:14px 64px}
+.logo{font-family:var(--serif);font-size:22px;letter-spacing:.2em}
+.nav a{margin-left:36px;font-family:var(--serif);font-size:14px;letter-spacing:.15em;opacity:.9}
+.nav a:hover{opacity:1;color:#f3d2a8}
+.menu-btn{display:none;width:28px;height:18px;position:relative;background:none;border:none;cursor:pointer}
+.menu-btn span{position:absolute;left:0;width:100%;height:2px;background:#fff8ee;transition:.3s}
+.menu-btn span:nth-child(1){top:0}.menu-btn span:nth-child(2){top:8px}.menu-btn span:nth-child(3){top:16px}
+.menu-btn.open span:nth-child(1){top:8px;transform:rotate(45deg)}
+.menu-btn.open span:nth-child(2){opacity:0}
+.menu-btn.open span:nth-child(3){top:8px;transform:rotate(-45deg)}
+
+/* ヒーロー */
+.hero{height:100vh;min-height:600px;position:relative;overflow:hidden;background:radial-gradient(circle at 75% 35%,#c98b52 0,#7a4a2a 35%,#3b2416 75%)}
+.leaf{position:absolute;border-radius:50% 0;background:rgba(255,230,180,.08)}
+.hero-cup{position:absolute;right:12%;top:50%;transform:translateY(-50%);width:min(30vw,340px);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-54%)}}
+.hero-text{position:absolute;left:64px;bottom:18vh;color:#fff8ee}
+.hero-text p{font-size:14px;letter-spacing:.4em;opacity:.85;margin-bottom:18px;font-family:var(--serif)}
+.hero-text h1{font-family:var(--serif);font-size:clamp(32px,4.2vw,56px);font-weight:600;line-height:1.5;letter-spacing:.12em}
+.btn{display:inline-block;margin-top:32px;padding:14px 38px;border:1px solid currentColor;font-family:var(--serif);font-size:14px;letter-spacing:.2em;transition:.3s}
+.btn:hover{background:#fff8ee;color:var(--brown)}
+.scroll{position:absolute;left:50%;bottom:28px;color:#fff8ee;font-size:11px;letter-spacing:.3em;transform:translateX(-50%)}
+
+/* 共通 */
+section{padding:110px 64px}
+.inner{max-width:1100px;margin:0 auto}
+.en{display:block;text-align:center;font-family:var(--serif);font-size:13px;letter-spacing:.5em;color:var(--accent)}
+.ttl{text-align:center;font-family:var(--serif);font-size:30px;font-weight:600;letter-spacing:.15em;margin:6px 0 56px}
+.fade{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s}
+.fade.show{opacity:1;transform:none}
+
+/* About */
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.about-img{aspect-ratio:4/5;border-radius:4px;background:linear-gradient(150deg,#8a5a36,#d8b088);position:relative;overflow:hidden}
+.about-img svg{position:absolute;inset:0;width:100%;height:100%}
+.about-text h3{font-family:var(--serif);font-size:26px;line-height:1.8;letter-spacing:.1em;margin-bottom:28px}
+.about-text p{margin-bottom:18px;font-size:15px}
+
+/* Menu */
+.menu{background:var(--paper)}
+.tabs{display:flex;justify-content:center;gap:12px;margin-bottom:44px}
+.tab{padding:10px 30px;border:1px solid var(--accent);color:var(--accent);background:none;font-family:var(--serif);font-size:14px;letter-spacing:.15em;cursor:pointer;transition:.3s}
+.tab.active,.tab:hover{background:var(--accent);color:#fff}
+.menu-list{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.card{background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 6px 24px rgba(80,50,20,.08);transition:transform .3s}
+.card:hover{transform:translateY(-6px)}
+.card .ph{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.card .ph svg{width:46%}
+.card .body{padding:20px 22px 24px}
+.card h4{font-family:var(--serif);font-size:18px;display:flex;justify-content:space-between}
+.card h4 span{color:var(--accent)}
+.card p{font-size:13px;color:#7a6656;margin-top:6px;line-height:1.8}
+.hide{display:none}
+
+/* Gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:14px}
+.gallery-grid div{border-radius:4px}
+.gallery-grid .big{grid-column:span 2;grid-row:span 2}
+
+/* News */
+.news{background:var(--paper)}
+.news-list{max-width:760px;margin:0 auto;list-style:none}
+.news-list li{display:flex;gap:30px;padding:22px 8px;border-bottom:1px solid #e6d8c4;font-size:15px}
+.news-list time{color:var(--accent);font-family:var(--serif);white-space:nowrap}
+
+/* Access */
+.access-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.map{aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:#e9dfcf}
+.map svg{width:100%;height:100%}
+.info dl{display:grid;grid-template-columns:110px 1fr;row-gap:18px;font-size:15px}
+.info dt{font-family:var(--serif);color:var(--accent)}
+
+/* Contact */
+.contact{background:var(--brown);color:#fff8ee}
+.contact .en{color:#e0b383}
+form{max-width:640px;margin:0 auto}
+.field{margin-bottom:26px}
+label{display:block;font-size:14px;margin-bottom:8px;letter-spacing:.08em}
+label .req{font-size:11px;background:var(--caramel);padding:2px 8px;margin-left:8px;border-radius:2px}
+input,textarea{width:100%;padding:14px 16px;border:1px solid transparent;border-radius:4px;background:#fff8ee;font:inherit;color:var(--text);outline:none;transition:border .2s}
+input:focus,textarea:focus{border-color:var(--caramel)}
+textarea{height:160px;resize:vertical}
+.error{display:none;color:#ffb38a;font-size:13px;margin-top:6px}
+.field.invalid input,.field.invalid textarea{border-color:#ff8a5c}
+.field.invalid .error{display:block}
+.submit{display:block;margin:40px auto 0;padding:16px 64px;background:var(--caramel);color:#fff;border:none;font-family:var(--serif);font-size:15px;letter-spacing:.2em;cursor:pointer;transition:.3s}
+.submit:hover{background:#b67a44}
+.thanks{display:none;text-align:center;font-family:var(--serif);font-size:18px;padding:40px 0}
+
+/* Footer */
+footer{background:#2a190f;color:#cdb79c;text-align:center;padding:40px 20px;font-size:12px}
+footer .logo{color:#fff8ee;margin-bottom:10px}
+.sample-note{margin-top:12px;font-size:11px;opacity:.7}
+
+/* スマホ */
+@media (max-width:768px){
+  .header,.header.scrolled{padding:16px 22px}
+  .menu-btn{display:block;z-index:101}
+  .nav{position:fixed;inset:0;background:rgba(59,36,22,.97);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:30px;opacity:0;pointer-events:none;transition:.3s}
+  .nav.open{opacity:1;pointer-events:auto}
+  .nav a{margin:0;font-size:18px}
+  .hero-cup{right:-40px;top:32%;width:260px;opacity:.9}
+  .hero-text{left:24px;bottom:14vh}
+  section{padding:80px 22px}
+  .about-wrap,.access-wrap{grid-template-columns:1fr;gap:36px}
+  .menu-list{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:140px}
+  .news-list li{flex-direction:column;gap:4px}
+  .info dl{grid-template-columns:90px 1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="header" id="header">
+  <a href="#top" class="logo">木漏れ日珈琲</a>
+  <nav class="nav" id="nav">
+    <a href="#about">ABOUT</a>
+    <a href="#menu">MENU</a>
+    <a href="#gallery">GALLERY</a>
+    <a href="#access">ACCESS</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+</header>
+
+<main>
+<!-- ヒーロー -->
+<div class="hero" id="top">
+  <div class="leaf" style="width:420px;height:420px;left:-120px;top:-140px"></div>
+  <div class="leaf" style="width:260px;height:260px;left:40%;top:-80px;transform:rotate(30deg)"></div>
+  <div class="leaf" style="width:200px;height:200px;right:-60px;bottom:-40px;transform:rotate(80deg)"></div>
+  <svg class="hero-cup" viewBox="0 0 220 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#e9d8bf"/><circle cx="100" cy="100" r="70" fill="#f8efe1"/><circle cx="100" cy="100" r="54" fill="#6b3e22"/><path d="M78 100c8-16 36-16 44 0-8 16-36 16-44 0z" fill="#d9b48a"/><path d="M100 70c-6 10 6 20 0 30" stroke="#f3dcc0" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M188 100h4a14 14 0 0 1 0 28h-8" stroke="#e9d8bf" stroke-width="10" fill="none"/></svg>
+  <div class="hero-text">
+    <p>SINCE 2019</p>
+    <h1>ひと息つける、<br>街のちいさな珈琲店。</h1>
+    <a href="#menu" class="btn">メニューを見る</a>
+  </div>
+  <div class="scroll">SCROLL ↓</div>
+</div>
+
+<!-- About -->
+<section id="about">
+  <div class="inner about-wrap">
+    <div class="about-img fade">
+      <svg viewBox="0 0 400 500" aria-hidden="true"><rect x="60" y="300" width="280" height="14" rx="7" fill="#5a361e"/><rect x="90" y="314" width="10" height="150" fill="#5a361e"/><rect x="300" y="314" width="10" height="150" fill="#5a361e"/><path d="M150 300v-50h46v50" fill="#f8efe1"/><path d="M196 262h8a12 12 0 0 1 0 24h-8" stroke="#f8efe1" stroke-width="6" fill="none"/><path d="M230 300l10-60h50l10 60z" fill="#e9c08f"/><circle cx="320" cy="110" r="46" fill="#ffe7c2" opacity=".5"/><path d="M60 80q40-40 80 0" stroke="#fff3df" stroke-width="3" fill="none" opacity=".5"/></svg>
+    </div>
+    <div class="about-text fade">
+      <span class="en" style="text-align:left">ABOUT</span>
+      <h3>毎朝、ていねいに焙煎した<br>一杯をお届けしています。</h3>
+      <p>木漏れ日珈琲は、駅から少し歩いた住宅街にある小さな珈琲店です。</p>
+      <p>世界各地から選んだ豆を店内で焙煎し、その日いちばんおいしい状態で淹れています。手づくりのお菓子と一緒に、ゆっくりとした時間をお過ごしください。</p>
+    </div>
+  </div>
+</section>
+
+<!-- Menu -->
+<section class="menu" id="menu">
+  <div class="inner">
+    <span class="en">MENU</span>
+    <h2 class="ttl">メニュー</h2>
+    <div class="tabs">
+      <button class="tab active" data-cat="drink">ドリンク</button>
+      <button class="tab" data-cat="sweets">スイーツ</button>
+    </div>
+    <div class="menu-list">
+      <div class="card" data-cat="drink"><div class="ph" style="background:linear-gradient(135deg,#8a5a36,#c99a6b)"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#f8efe1"/><circle cx="50" cy="50" r="30" fill="#4a2814"/></svg></div><div class="body"><h4>自家焙煎ブレンド<span>¥550</span></h4><p>深みとコクのバランスがよい、当店の定番。</p></div></div>
+      <div class="card" data-cat="drink"><div class="ph" style="background:linear-gradient(135deg,#e7c9a0,#f6e6cc)"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#fff"/><circle cx="50" cy="50" r="30" fill="#c99a6b"/><path d="M38 50c4-10 20-10 24 0-4 10-20 10-24 0z" fill="#fff6ea"/></svg></div><div class="body"><h4>カフェラテ<span>¥600</span></h4><p>エスプレッソとミルクのやさしい味わい。</p></div></div>
+      <div class="card" data-cat="drink"><div class="ph" style="background:linear-gradient(135deg,#6b3e22,#a8754c)"><svg viewBox="0 0 100 100"><rect x="30" y="20" width="40" height="64" rx="6" fill="#f8efe1" opacity=".9"/><rect x="34" y="40" width="32" height="40" rx="4" fill="#3b2416"/><rect x="38" y="30" width="8" height="8" fill="#dff1ff"/></svg></div><div class="body"><h4>水出しアイスコーヒー<span>¥580</span></h4><p>8時間かけて抽出した、すっきりとした味。</p></div></div>
+      <div class="card hide" data-cat="sweets"><div class="ph" style="background:linear-gradient(135deg,#b4784a,#e9c08f)"><svg viewBox="0 0 100 100"><path d="M15 65l35-35 35 35z" fill="#f3d6a8"/><path d="M15 65h70v10H15z" fill="#c28a4f"/><circle cx="40" cy="50" r="5" fill="#c9402f"/><circle cx="55" cy="45" r="5" fill="#c9402f"/></svg></div><div class="body"><h4>季節のタルト<span>¥680</span></h4><p>旬のフルーツをたっぷりのせた人気の一品。</p></div></div>
+      <div class="card hide" data-cat="sweets"><div class="ph" style="background:linear-gradient(135deg,#d8b88f,#f3e2c6)"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="62" rx="34" ry="12" fill="#e7c9a0"/><path d="M20 60q30-40 60 0" fill="#d9a066"/><path d="M30 46q20 8 40 0" stroke="#fff4e0" stroke-width="3" fill="none"/></svg></div><div class="body"><h4>焼きたてスコーン<span>¥420</span></h4><p>クロテッドクリームとジャムを添えて。</p></div></div>
+      <div class="card hide" data-cat="sweets"><div class="ph" style="background:linear-gradient(135deg,#7a4a2a,#c99a6b)"><svg viewBox="0 0 100 100"><rect x="22" y="38" width="56" height="32" rx="4" fill="#5a3018"/><rect x="22" y="38" width="56" height="8" rx="4" fill="#3b1e0e"/><circle cx="70" cy="34" r="6" fill="#fff4e0"/></svg></div><div class="body"><h4>ガトーショコラ<span>¥620</span></h4><p>しっとり濃厚。珈琲との相性は抜群です。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery">
+  <div class="inner">
+    <span class="en">GALLERY</span>
+    <h2 class="ttl">店内の様子</h2>
+    <div class="gallery-grid fade">
+      <div class="big" style="background:linear-gradient(140deg,#6b3e22,#d4a36f)"></div>
+      <div style="background:linear-gradient(140deg,#e7c9a0,#f6e6cc)"></div>
+      <div style="background:linear-gradient(140deg,#a8754c,#e2bd8d)"></div>
+      <div style="background:linear-gradient(140deg,#cfae86,#f2dfc2)"></div>
+      <div style="background:linear-gradient(140deg,#8a5a36,#c99a6b)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- News -->
+<section class="news" id="news">
+  <span class="en">NEWS</span>
+  <h2 class="ttl">お知らせ</h2>
+  <ul class="news-list">
+    <li><time>2026.11.20</time><span>冬限定「ジンジャーラテ」の販売を始めました。</span></li>
+    <li><time>2026.11.05</time><span>年末年始の営業日についてのお知らせ</span></li>
+    <li><time>2026.10.18</time><span>新しい豆「エチオピア・イルガチェフェ」が入荷しました。</span></li>
+  </ul>
+</section>
+
+<!-- Access -->
+<section id="access">
+  <div class="inner">
+    <span class="en">ACCESS</span>
+    <h2 class="ttl">店舗情報</h2>
+    <div class="access-wrap">
+      <div class="map fade">
+        <svg viewBox="0 0 400 300" aria-label="地図（イメージ）"><rect width="400" height="300" fill="#ece3d4"/><path d="M0 120h400M0 220h400M120 0v300M280 0v300" stroke="#fff" stroke-width="14"/><path d="M0 60l400 60" stroke="#fff" stroke-width="8"/><rect x="140" y="140" width="40" height="30" fill="#d9ccb6"/><rect x="300" y="30" width="60" height="70" fill="#d9ccb6"/><circle cx="210" cy="170" r="16" fill="#c98b52"/><path d="M210 186l-10-14h20z" fill="#c98b52"/><circle cx="210" cy="170" r="6" fill="#fff"/><text x="330" y="250" font-size="14" fill="#8b7a66">駅</text></svg>
+      </div>
+      <div class="info fade">
+        <dl>
+          <dt>住所</dt><dd>〇〇県〇〇市〇〇町1-2-3</dd>
+          <dt>営業時間</dt><dd>8:00〜18:00（L.O. 17:30）</dd>
+          <dt>定休日</dt><dd>毎週水曜日</dd>
+          <dt>席数</dt><dd>16席（テラス席あり）</dd>
+          <dt>アクセス</dt><dd>〇〇駅から徒歩5分</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <span class="en">CONTACT</span>
+  <h2 class="ttl">お問い合わせ</h2>
+  <form id="form" novalidate>
+    <div class="field"><label for="name">お名前<span class="req">必須</span></label><input id="name" type="text" placeholder="例）山田 花子"><p class="error">お名前を入力してください</p></div>
+    <div class="field"><label for="email">メールアドレス<span class="req">必須</span></label><input id="email" type="email" placeholder="例）example@mail.com"><p class="error">正しいメールアドレスを入力してください</p></div>
+    <div class="field"><label for="msg">お問い合わせ内容<span class="req">必須</span></label><textarea id="msg" placeholder="ご予約・貸切のご相談など"></textarea><p class="error">お問い合わせ内容を入力してください</p></div>
+    <button type="submit" class="submit">送信する</button>
+  </form>
+  <p class="thanks" id="thanks">お問い合わせありがとうございます。<br>内容を確認のうえ、ご連絡いたします。</p>
+</section>
+</main>
+
+<footer>
+  <div class="logo">木漏れ日珈琲</div>
+  <small>&copy; 2026 Komorebi Coffee</small>
+  <p class="sample-note">※このサイトは架空の店舗による制作サンプルです</p>
+</footer>
+
+<script>
+// スクロールしたらヘッダーに背景をつける
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// スマホのメニュー開閉
+const menuBtn = document.getElementById('menuBtn');
+const nav = document.getElementById('nav');
+menuBtn.addEventListener('click', () => {
+  menuBtn.classList.toggle('open');
+  nav.classList.toggle('open');
+});
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  menuBtn.classList.remove('open');
+  nav.classList.remove('open');
+}));
+
+// メニューのタブ切り替え
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelectorAll('.card').forEach(card => {
+      card.classList.toggle('hide', card.dataset.cat !== tab.dataset.cat);
+    });
+  });
+});
+
+// スクロールでふわっと表示
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.fade').forEach(el => observer.observe(el));
+
+// フォームの入力チェック
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const checks = [
+    ['name', v => v.trim() !== ''],
+    ['email', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)],
+    ['msg', v => v.trim() !== '']
+  ];
+  let ok = true;
+  checks.forEach(([id, test]) => {
+    const field = document.getElementById(id).parentElement;
+    const valid = test(document.getElementById(id).value);
+    field.classList.toggle('invalid', !valid);
+    if (!valid) ok = false;
+  });
+  if (ok) {
+    e.target.style.display = 'none';
+    document.getElementById('thanks').style.display = 'block';
+  }
+});
+</script>
+</body>
+</html>

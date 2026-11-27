@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUNÉ | Quiet Elegance（制作サンプル）</title>
+<meta name="description" content="毎日に寄り添う、やわらかな素材とシンプルなシルエット。※架空のブランドによる制作サンプルです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f2ef;--ink:#1d1d1d;--sub:#8b7f72;--sand:#d9cfc3;--sand2:#b9a894;--line:#e2ddd6;--sans:"Noto Sans JP","Noto Sans CJK JP",sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:300;background:var(--bg);color:var(--ink);line-height:1.9;letter-spacing:.04em}
+a{color:inherit;text-decoration:none}
+
+/* お知らせバー */
+.topbar{background:var(--ink);color:#fff;text-align:center;font-size:11px;letter-spacing:.25em;padding:8px}
+
+/* ヘッダー */
+.header{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:22px 64px;background:rgba(244,242,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border .3s}
+.header.scrolled{border-color:var(--line)}
+.logo{font-size:24px;letter-spacing:.45em;font-weight:300}
+.nav a{margin-left:34px;font-size:12px;letter-spacing:.25em;position:relative}
+.nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--ink);transition:width .3s}
+.nav a:hover::after{width:100%}
+.menu-btn{display:none;width:26px;height:14px;position:relative;background:none;border:none;cursor:pointer;z-index:101}
+.menu-btn span{position:absolute;left:0;width:100%;height:1.5px;background:var(--ink);transition:.3s}
+.menu-btn span:nth-child(1){top:0}.menu-btn span:nth-child(2){top:12px}
+.menu-btn.open span:nth-child(1){top:6px;transform:rotate(45deg)}
+.menu-btn.open span:nth-child(2){top:6px;transform:rotate(-45deg)}
+
+/* ヒーロー */
+.hero{display:grid;grid-template-columns:1fr 1.15fr;min-height:calc(100vh - 110px);margin:0 64px 40px}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding-right:56px}
+.hero small{font-size:12px;letter-spacing:.4em;color:var(--sub)}
+.hero h1{font-size:clamp(44px,5.6vw,80px);font-weight:200;letter-spacing:.06em;line-height:1.15;margin:20px 0}
+.hero p{font-size:15px;color:#555}
+.btn{margin-top:34px;display:inline-block;width:max-content;padding:15px 42px;background:var(--ink);color:#fff;font-size:12px;letter-spacing:.3em;border:1px solid var(--ink);transition:.3s}
+.btn:hover{background:transparent;color:var(--ink)}
+.hero-right{position:relative;background:linear-gradient(160deg,var(--sand),var(--sand2));overflow:hidden;min-height:480px}
+.hero-right svg{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);height:84%}
+.tag{position:absolute;right:24px;top:24px;background:var(--bg);padding:8px 14px;font-size:11px;letter-spacing:.3em}
+
+/* 共通 */
+section{padding:110px 64px}
+.inner{max-width:1200px;margin:0 auto}
+.head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px}
+.head h2{font-size:34px;font-weight:200;letter-spacing:.2em}
+.head span{font-size:12px;color:var(--sub);letter-spacing:.2em}
+.fade{opacity:0;transform:translateY(30px);transition:opacity 1s,transform 1s}
+.fade.show{opacity:1;transform:none}
+
+/* Concept */
+.concept{text-align:center;background:#fff}
+.concept h2{font-size:13px;letter-spacing:.5em;color:var(--sub);font-weight:400;margin-bottom:30px}
+.concept h3{font-size:28px;font-weight:300;letter-spacing:.15em;line-height:2;margin-bottom:30px}
+.concept p{max-width:560px;margin:0 auto;font-size:15px;color:#555;line-height:2.2}
+
+/* New In */
+.filters{display:flex;gap:26px;margin-bottom:36px;font-size:12px;letter-spacing:.2em}
+.filter{background:none;border:none;font:inherit;letter-spacing:inherit;color:var(--sub);cursor:pointer;padding-bottom:4px;border-bottom:1px solid transparent}
+.filter.active{color:var(--ink);border-color:var(--ink)}
+.items{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 22px}
+.item .ph{aspect-ratio:3/4;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.item .ph svg{width:58%;transition:transform .6s}
+.item:hover .ph svg{transform:scale(1.06)}
+.item .badge{position:absolute;left:12px;top:12px;font-size:10px;letter-spacing:.2em;background:var(--ink);color:#fff;padding:3px 10px}
+.item p{font-size:13px;margin-top:12px}
+.item span{font-size:12px;color:var(--sub)}
+.item.hide{display:none}
+
+/* Lookbook */
+.look{background:var(--ink);color:#fff}
+.look .head span{color:#aaa}
+.look-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:260px 260px;gap:16px}
+.look-grid div{position:relative;overflow:hidden}
+.look-grid div:first-child{grid-row:span 2}
+.look-grid em{position:absolute;left:18px;bottom:14px;font-style:normal;font-size:11px;letter-spacing:.3em}
+
+/* Store */
+.store-wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.store-img{aspect-ratio:4/3;background:linear-gradient(150deg,#cfc3b4,#efe9e1);position:relative}
+.store-img svg{position:absolute;inset:0;width:100%;height:100%}
+.store dl{display:grid;grid-template-columns:110px 1fr;row-gap:16px;font-size:14px;margin-top:20px}
+.store dt{color:var(--sub);letter-spacing:.2em;font-size:12px;padding-top:2px}
+
+/* Contact */
+.contact{background:#fff}
+form{max-width:640px;margin:0 auto}
+.field{margin-bottom:28px}
+label{display:block;font-size:12px;letter-spacing:.2em;margin-bottom:8px}
+label .req{color:#b0563a;margin-left:6px}
+input,select,textarea{width:100%;padding:14px 0;border:none;border-bottom:1px solid #cfc8bf;background:transparent;font:inherit;color:var(--ink);outline:none;transition:border .3s}
+input:focus,select:focus,textarea:focus{border-color:var(--ink)}
+textarea{height:130px;resize:vertical}
+.error{display:none;font-size:12px;color:#b0563a;margin-top:6px}
+.field.invalid input,.field.invalid textarea,.field.invalid select{border-color:#b0563a}
+.field.invalid .error{display:block}
+.submit{display:block;margin:44px auto 0;padding:16px 70px;background:var(--ink);color:#fff;border:1px solid var(--ink);font:inherit;font-size:12px;letter-spacing:.35em;cursor:pointer;transition:.3s}
+.submit:hover{background:transparent;color:var(--ink)}
+.thanks{display:none;text-align:center;font-size:15px;padding:40px 0;letter-spacing:.1em}
+
+/* Footer */
+footer{padding:60px 64px 34px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;font-size:12px;color:var(--sub)}
+footer .logo{color:var(--ink);font-size:20px}
+.sns a{margin-right:20px;letter-spacing:.2em}
+.sample-note{width:100%;text-align:center;font-size:11px;margin-top:10px}
+
+/* スマホ */
+@media (max-width:768px){
+  .header{padding:16px 22px}
+  .logo{font-size:18px}
+  .menu-btn{display:block}
+  .nav{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:30px;opacity:0;pointer-events:none;transition:.3s}
+  .nav.open{opacity:1;pointer-events:auto}
+  .nav a{margin:0;font-size:15px}
+  .hero{grid-template-columns:1fr;margin:0}
+  .hero-right{order:-1;min-height:420px}
+  .hero-left{padding:36px 22px 20px}
+  section{padding:80px 22px}
+  .head{flex-direction:column;align-items:flex-start;gap:6px}
+  .items{grid-template-columns:1fr 1fr;gap:24px 14px}
+  .look-grid{grid-template-columns:1fr 1fr;grid-template-rows:220px 160px 160px}
+  .look-grid div:first-child{grid-column:span 2;grid-row:span 1}
+  .store-wrap{grid-template-columns:1fr;gap:30px}
+  footer{padding:40px 22px 28px;flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">FREE SHIPPING ON ORDERS OVER ¥10,000</div>
+
+<header class="header" id="header">
+  <a href="#top" class="logo">LUNÉ</a>
+  <nav class="nav" id="nav">
+    <a href="#concept">CONCEPT</a>
+    <a href="#new">NEW IN</a>
+    <a href="#look">LOOKBOOK</a>
+    <a href="#store">STORE</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="メニューを開く"><span></span><span></span></button>
+</header>
+
+<main>
+<!-- ヒーロー -->
+<div class="hero" id="top">
+  <div class="hero-left">
+    <small>2026 AUTUMN / WINTER</small>
+    <h1>Quiet<br>Elegance</h1>
+    <p>毎日に寄り添う、やわらかな素材と<br>シンプルなシルエット。</p>
+    <a href="#new" class="btn">VIEW COLLECTION</a>
+  </div>
+  <div class="hero-right">
+    <div class="tag">NEW</div>
+    <svg viewBox="0 0 300 420" aria-hidden="true"><path d="M150 18a14 14 0 1 1 14 14v10" stroke="#5c4b3d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M150 42L60 92h180z" stroke="#5c4b3d" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M78 88q72-18 144 0l26 110-24 6 6 216H70l6-216-24-6z" fill="#efe6da"/><path d="M150 84l-22 70 22 260 22-260z" fill="#e2d5c4"/><path d="M128 90l22 60 22-60" stroke="#cbb9a2" stroke-width="3" fill="none"/><circle cx="150" cy="230" r="4" fill="#b9a68f"/><circle cx="150" cy="280" r="4" fill="#b9a68f"/><rect x="96" y="290" width="36" height="6" rx="3" fill="#d6c6b2"/></svg>
+  </div>
+</div>
+
+<!-- Concept -->
+<section class="concept" id="concept">
+  <div class="fade">
+    <h2>CONCEPT</h2>
+    <h3>長く着られる、<br>静かな美しさを。</h3>
+    <p>LUNÉは、天然素材を中心に、流行に左右されないシンプルな服をつくるブランドです。袖を通すたびに心が落ち着く、そんな一着を目指しています。</p>
+  </div>
+</section>
+
+<!-- New In -->
+<section id="new">
+  <div class="inner">
+    <div class="head"><h2>NEW IN</h2><span>新作アイテム</span></div>
+    <div class="filters">
+      <button class="filter active" data-cat="all">ALL</button>
+      <button class="filter" data-cat="outer">OUTER</button>
+      <button class="filter" data-cat="tops">TOPS</button>
+      <button class="filter" data-cat="bottoms">BOTTOMS</button>
+    </div>
+    <div class="items">
+      <div class="item" data-cat="outer"><div class="ph" style="background:#e3dbd1"><span class="badge">NEW</span><svg viewBox="0 0 100 130"><path d="M26 18q24-8 48 0l10 40-8 2 2 66H22l2-66-8-2z" fill="#f4ede3"/><path d="M50 16l-8 26 8 84 8-84z" fill="#e6dacb"/></svg></div><p>ウールロングコート</p><span>¥32,000</span></div>
+      <div class="item" data-cat="tops"><div class="ph" style="background:#cfc3b4"><svg viewBox="0 0 100 100"><path d="M30 20l20 6 20-6 22 16-10 14-8-5v45H36V45l-8 5-10-14z" fill="#faf7f2"/><path d="M44 22l6 12 6-12" stroke="#d8cdbf" stroke-width="2" fill="none"/></svg></div><p>リネンシャツ</p><span>¥12,800</span></div>
+      <div class="item" data-cat="bottoms"><div class="ph" style="background:#b8aa99"><span class="badge">NEW</span><svg viewBox="0 0 100 120"><path d="M28 10h44l10 104H56l-6-70-6 70H18z" fill="#3e3631"/><rect x="28" y="10" width="44" height="8" fill="#2c2622"/></svg></div><p>ワイドスラックス</p><span>¥14,500</span></div>
+      <div class="item" data-cat="tops"><div class="ph" style="background:#ded6cb"><svg viewBox="0 0 100 100"><path d="M30 18l20 4 20-4 24 20-10 14-10-6v48H36V46l-10 6-10-14z" fill="#c9b9a3"/><path d="M50 22v74" stroke="#b5a48d" stroke-width="2"/></svg></div><p>ニットカーディガン</p><span>¥16,000</span></div>
+      <div class="item" data-cat="outer"><div class="ph" style="background:#d4cbbf"><svg viewBox="0 0 100 120"><path d="M28 16q22-8 44 0l12 34-8 2v50H24V52l-8-2z" fill="#6e5f52"/><path d="M50 14v88" stroke="#5a4c41" stroke-width="2"/></svg></div><p>ショートジャケット</p><span>¥24,000</span></div>
+      <div class="item" data-cat="bottoms"><div class="ph" style="background:#e8e1d8"><svg viewBox="0 0 100 120"><path d="M30 12h40l18 100H12z" fill="#efe8de"/><rect x="30" y="12" width="40" height="7" fill="#dcd1c2"/></svg></div><p>ロングスカート</p><span>¥13,200</span></div>
+      <div class="item" data-cat="tops"><div class="ph" style="background:#c7bdb0"><svg viewBox="0 0 100 100"><path d="M32 22h36l18 14-8 12-8-4v52H30V44l-8 4-8-12z" fill="#2f2b28"/></svg></div><p>ハイネックニット</p><span>¥11,000</span></div>
+      <div class="item" data-cat="bottoms"><div class="ph" style="background:#dad2c8"><svg viewBox="0 0 100 120"><path d="M30 10h40l6 104H54l-4-66-4 66H24z" fill="#a59683"/><rect x="30" y="10" width="40" height="7" fill="#8d7e6c"/></svg></div><p>テーパードパンツ</p><span>¥12,500</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Lookbook -->
+<section class="look" id="look">
+  <div class="inner">
+    <div class="head"><h2>LOOKBOOK</h2><span>着こなしのご提案</span></div>
+    <div class="look-grid fade">
+      <div style="background:linear-gradient(160deg,#5c5149,#a8998a)"><em>LOOK 01</em></div>
+      <div style="background:linear-gradient(160deg,#cfc3b4,#efe9e1)"><em style="color:#1d1d1d">LOOK 02</em></div>
+      <div style="background:linear-gradient(160deg,#8d7e6c,#c8baa8)"><em>LOOK 03</em></div>
+      <div style="background:linear-gradient(160deg,#e3dbd1,#b9a894)"><em style="color:#1d1d1d">LOOK 04</em></div>
+      <div style="background:linear-gradient(160deg,#3e3631,#7d6f63)"><em>LOOK 05</em></div>
+    </div>
+  </div>
+</section>
+
+<!-- Store -->
+<section class="store" id="store">
+  <div class="inner store-wrap">
+    <div class="store-img fade">
+      <svg viewBox="0 0 400 300" aria-hidden="true"><rect x="40" y="250" width="320" height="4" fill="#9a8b7a"/><rect x="70" y="70" width="4" height="180" fill="#9a8b7a"/><rect x="70" y="70" width="170" height="4" fill="#9a8b7a"/><path d="M100 74v14M150 74v14M200 74v14" stroke="#9a8b7a" stroke-width="2"/><path d="M88 100h24l4 70H84z" fill="#f4ede3"/><path d="M138 100h24l4 60h-32z" fill="#6e5f52"/><path d="M188 100h24l4 76h-32z" fill="#d8cdbf"/><rect x="270" y="150" width="60" height="100" fill="#efe9e1"/><circle cx="300" cy="120" r="22" fill="#a8b89a" opacity=".8"/></svg>
+    </div>
+    <div class="fade">
+      <div class="head" style="margin-bottom:10px"><h2>STORE</h2><span>店舗情報</span></div>
+      <dl>
+        <dt>ADDRESS</dt><dd>〇〇県〇〇市〇〇町4-5-6 1F</dd>
+        <dt>OPEN</dt><dd>11:00〜20:00</dd>
+        <dt>CLOSED</dt><dd>不定休</dd>
+        <dt>ACCESS</dt><dd>〇〇駅 東口から徒歩3分</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="inner">
+    <div class="head" style="justify-content:center;flex-direction:column;align-items:center;gap:6px"><h2>CONTACT</h2><span>お問い合わせ</span></div>
+    <form id="form" novalidate>
+      <div class="field"><label for="type">お問い合わせ種別<span class="req">*</span></label>
+        <select id="type"><option value="">選択してください</option><option>商品について</option><option>在庫・取り置きについて</option><option>その他</option></select>
+        <p class="error">種別を選択してください</p></div>
+      <div class="field"><label for="name">お名前<span class="req">*</span></label><input id="name" type="text"><p class="error">お名前を入力してください</p></div>
+      <div class="field"><label for="email">メールアドレス<span class="req">*</span></label><input id="email" type="email"><p class="error">正しいメールアドレスを入力してください</p></div>
+      <div class="field"><label for="msg">内容<span class="req">*</span></label><textarea id="msg"></textarea><p class="error">内容を入力してください</p></div>
+      <button type="submit" class="submit">SEND</button>
+    </form>
+    <p class="thanks" id="thanks">お問い合わせありがとうございます。<br>内容を確認のうえ、ご連絡いたします。</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div><div class="logo">LUNÉ</div><small>&copy; 2026 LUNÉ</small></div>
+  <div class="sns"><a href="#">INSTAGRAM</a><a href="#">ONLINE STORE</a></div>
+  <p class="sample-note">※このサイトは架空のブランドによる制作サンプルです</p>
+</footer>
+
+<script>
+// スクロールしたらヘッダーに線を出す
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 40));
+
+// スマホのメニュー開閉
+const menuBtn = document.getElementById('menuBtn');
+const nav = document.getElementById('nav');
+menuBtn.addEventListener('click', () => { menuBtn.classList.toggle('open'); nav.classList.toggle('open'); });
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menuBtn.classList.remove('open'); nav.classList.remove('open'); }));
+
+// 商品の絞り込み
+document.querySelectorAll('.filter').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.dataset.cat;
+    document.querySelectorAll('.item').forEach(item => {
+      item.classList.toggle('hide', cat !== 'all' && item.dataset.cat !== cat);
+    });
+  });
+});
+
+// スクロールでふわっと表示
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.fade').forEach(el => observer.observe(el));
+
+// フォームの入力チェック
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const checks = [
+    ['type', v => v !== ''],
+    ['name', v => v.trim() !== ''],
+    ['email', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)],
+    ['msg', v => v.trim() !== '']
+  ];
+  let ok = true;
+  checks.forEach(([id, test]) => {
+    const el = document.getElementById(id);
+    const valid = test(el.value);
+    el.parentElement.classList.toggle('invalid', !valid);
+    if (!valid) ok = false;
+  });
+  if (ok) {
+    e.target.style.display = 'none';
+    document.getElementById('thanks').style.display = 'block';
+  }
+});
+</script>
+</body>
+</html>
